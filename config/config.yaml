@@ -1,0 +1,65 @@
+# --- ENTSO-E (forecast targets) -----------------------------------------
+entsoe:
+  country_code: "PT"          # Area.PT -> 10YPT-REN------W
+  timezone: "Europe/Lisbon"   # used only to build tz-aware query bounds
+
+# --- date window ---------------------------------------------------------
+# Default start = 2024-01-01 because Previous Runs weather is archived from
+# Jan 2024. Targets exist earlier; extend `start` only once you source matching
+# leak-free weather further back.
+period:
+  start: "2024-01-01"
+  end: "2026-06-01"
+
+# --- Open-Meteo (leak-free exogenous features) ---------------------------
+openmeteo:
+  # Previous Runs variables (<var>_previous_dayN) are the leak-free, day-ahead-
+  # correct features. If this host rejects them, switch to the historical-
+  # forecast host below and re-run scripts/check_weather.py.
+  #   primary (previous-runs):  https://previous-runs-api.open-meteo.com/v1/forecast
+  #   fallback (hist-forecast): https://historical-forecast-api.open-meteo.com/v1/forecast
+  # Docs: https://open-meteo.com/en/docs/previous-runs-api
+  base_url: "https://previous-runs-api.open-meteo.com/v1/forecast"
+  previous_day: 1             # 1 == forecast issued ~24h before valid time
+  variables:
+    - temperature_2m
+    - shortwave_radiation     # GHI -> solar
+    - direct_radiation
+    - diffuse_radiation
+    - cloud_cover
+    - surface_pressure
+    - wind_speed_10m
+    - wind_speed_100m         # hub-height-ish -> wind
+    - wind_gusts_10m
+    - wind_direction_100m
+  # Representative grid points, weighted by rough regional capacity share.
+  # PLACEHOLDERS — refine lat/lon and weights as you learn the real fleet map.
+  sites:
+    - {name: "alentejo_solar", lat: 38.01, lon: -7.86, weight: 3.0}   # solar belt
+    - {name: "south_solar",    lat: 37.13, lon: -8.02, weight: 1.5}
+    - {name: "centro_wind",    lat: 40.27, lon: -7.50, weight: 2.0}   # wind interior
+    - {name: "north_wind",     lat: 41.70, lon: -8.20, weight: 2.0}
+    - {name: "lisbon_demand",  lat: 38.72, lon: -9.14, weight: 1.5}   # load proxy
+
+# --- price drivers: gas (MIBGAS) and carbon (EUA) ------------------------
+# Free Iberian gas source: MIBGAS daily market results (mibgas.es). Carbon:
+# EUA front-year settlement. The exact MIBGAS file URL/columns still need
+# confirming; for now download the daily file and point load_gas_prices at it.
+gas:
+  source: ""          # path or URL to the MIBGAS daily results file
+  date_col: "Trading day"
+  price_col: "Daily Reference Price"
+carbon:
+  source: ""          # path or URL to the EUA settlement file
+  date_col: "Date"
+  price_col: "Settlement"
+
+# --- fundamental feature parameters --------------------------------------
+# Used by features.fundamentals (residual load, spark/clean-spark spreads).
+fundamentals:
+  ccgt_efficiency: 0.50              # electrical efficiency (LHV)
+  gas_emission_t_per_mwh_th: 0.20    # tCO2 per MWh thermal gas input
+
+# --- paths ---------------------------------------------------------------
+paths:
+  data_dir: "data"
