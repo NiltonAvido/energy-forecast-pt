@@ -156,20 +156,7 @@ Caveat: the lectures carry a German-market flavour; Iberian operational
 specifics (OMIE gates, Portuguese balancing, MIBGAS) come from OMIE/MIBGAS
 materials.
 
-## On the risk side (Montel "Energy Risk Modelling") — what was and wasn't taken
-
-That course is about market risk on a trading book; this is a forecasting
-project for a renewables asset manager. Only the part where risk touches a
-forecaster was adopted, all in `evaluate/`:
-
-- Coverage / independence tests → `interval_tests.py` (validate prediction
-  intervals, not VaR).
-- Wind-producer Cash-Flow-at-Risk → `revenue.py` (the employer-relevant piece;
-  revenue = production × price, jointly dependent).
-- EVT / fat tails → `tails.py` (sharper extreme price quantiles for the CFaR
-  tail).
-
-Deliberately excluded as a different desk function (trading-book market risk),
+esk function (trading-book market risk),
 not this role: GARCH / EWMA volatility models, DCC dynamic correlations, PCA on
 forward curves, VaR/ES on trading positions, calendar/cross-commodity spread
 VaR, and enterprise risk management. Pulling these in would be scope creep that
