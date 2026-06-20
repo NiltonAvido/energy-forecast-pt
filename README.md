@@ -83,15 +83,6 @@ scripts/
   run_backtests.py        persist point + quantile backtests for the dashboard
 tests/                    no-look-ahead + feature + metric + backtest + model + probabilistic + dashboard invariants
 ```
-
-## Caveats to confirm before trusting a backtest to the hour
-
-- The OMIE day-ahead **gate hour** (`gate_hour_utc` in `align.py`, default 11) and the
-  CET/CEST shift — verify against OMIE.
-- The **site map and weights** in the config are placeholders; refine to the real
-  installed-capacity distribution.
-- ENTSO-E actuals **publication lag** (default 1h) — set it to the real reporting delay.
-
 ## References that shaped the design
 
 Techniques borrowed from the BTU Chair of Energy Economics (Prof. Müsgens),
