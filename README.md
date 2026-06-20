@@ -84,42 +84,6 @@ scripts/
 tests/                    no-look-ahead + feature + metric + backtest + model + probabilistic + dashboard invariants
 ```
 
-## Roadmap
-
-- **Week 1 (done):** ingestion + leak-free alignment. ✅
-- **Added now:** fundamental price-driver features (residual load as a cheap
-  merit-order proxy, spark/clean-spark spreads, solar clearness index); a
-  value-aware evaluation layer (skill, pinball, coverage, asymmetric imbalance
-  cost); and a forecast risk/value layer — prediction-interval backtests
-  (Kupiec, Christoffersen), Cash-Flow-at-Risk for a producer, and POT-GPD
-  extreme-quantile estimation. ✅
-- **Week 2:** feature pipeline + walk-forward splitter on top of `align.py`,
-  consuming `features/fundamentals.py`. Handle negative prices explicitly (no
-  naive log transform; tree models cope, and a "negative-price hour" flag is a
-  useful signal).
-- **Week 2 (done):** leak-free feature pipeline (`features/build.py`, with
-  calendar + holidays + harmonics + leak-free target lags), walk-forward
-  splitter (`backtest/splits.py`), and a backtest runner (`backtest/runner.py`)
-  that already runs the **seasonal-naive benchmark** end-to-end. The repo now
-  produces forecasts and a per-horizon score. ✅
-- **Week 3 (done):** per-horizon LightGBM (`models/lgbm.py`) drops into the same
-  runner and beats seasonal-naive (~20% RMSE skill on synthetic data; rerun on
-  real data via `scripts/train_models.py`). The price model uses residual load
-  built from ENTSO-E day-ahead forecasts (the fundamental-input idea). ✅
-- **Week 4 (done):** probabilistic forecasts — per-horizon quantile LightGBM
-  (`models/quantile.py`, non-crossing) plus split conformal calibration (CQR).
-  Validated with `backtest/probabilistic.py`: on synthetic data raw quantiles
-  undercover (~74%) and FAIL the Christoffersen test; CQR pulls coverage to
-  ~80% and PASSES. ✅
-- **Week 6 (done):** Streamlit monitoring dashboard (`dashboard/app.py`) —
-  forecast fan charts, per-horizon skill, calibration (coverage + Kupiec/
-  Christoffersen), and value KPIs (capture price, CFaR proxy). Runs out-of-the-
-  box on a synthetic demo; shows real results after `scripts/run_backtests.py`. ✅
-- **Week 4.5 / 5 (remaining, incremental):** forecast combination (FOCCSI-style
-  meta-forecaster); MLflow + DVC for run/data versioning.
-- **Week 7:** GitHub Actions scheduled refresh/retrain; optional Kalman
-  price/imbalance nowcaster.
-
 ## Caveats to confirm before trusting a backtest to the hour
 
 - The OMIE day-ahead **gate hour** (`gate_hour_utc` in `align.py`, default 11) and the
