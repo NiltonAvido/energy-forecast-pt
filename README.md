@@ -1,5 +1,5 @@
 # energy-forecast-pt
-![Dashboard de previsão day-ahead](Captura de ecrã 2026-06-20 145800.png)
+![Dashboard de previsão day-ahead](dashboard-solar.png)
 Day-ahead forecasting for the Portuguese power system: predict **wind generation,
 solar generation, load, and day-ahead price** at hourly resolution across the next
 day, with backtests that only ever use information available at the day-ahead gate
